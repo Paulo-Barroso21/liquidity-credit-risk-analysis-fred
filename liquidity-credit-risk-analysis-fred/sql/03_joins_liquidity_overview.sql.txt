@@ -1,0 +1,16 @@
+-- Unified liquidity overview
+CREATE OR REPLACE TABLE `solar-nimbus-461910-v1.fred_m2.liquidity_overview` AS
+SELECT
+  m.date,
+  m.m2_value,
+  m.m2_monthly_growth_pct,
+  f.fedfunds_rate,
+  f.rate_change,
+  l.loans_value,
+  l.loans_growth_pct
+FROM `solar-nimbus-461910-v1.fred_m2.m2_monthly` m
+LEFT JOIN `solar-nimbus-461910-v1.fred_m2.fedfunds_monthly` f
+  ON m.date = f.date
+LEFT JOIN `solar-nimbus-461910-v1.fred_m2.loans_monthly` l
+  ON m.date = l.date
+ORDER BY m.date;

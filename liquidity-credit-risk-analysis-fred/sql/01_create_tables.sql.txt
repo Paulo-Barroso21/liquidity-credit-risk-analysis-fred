@@ -1,0 +1,12 @@
+-- M2 monthly growth
+CREATE OR REPLACE TABLE `solar-nimbus-461910-v1.fred_m2.m2_monthly` AS
+SELECT
+  DATE(observation_date) AS date,
+  M2SL AS m2_value,
+  LAG(M2SL) OVER (ORDER BY observation_date) AS previous_m2,
+  SAFE_DIVIDE(
+    M2SL - LAG(M2SL) OVER (ORDER BY observation_date),
+    LAG(M2SL) OVER (ORDER BY observation_date)
+  ) * 100 AS m2_monthly_growth_pct
+FROM `solar-nimbus-461910-v1.fred_m2.M2`
+ORDER BY date;

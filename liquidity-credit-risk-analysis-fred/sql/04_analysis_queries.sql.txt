@@ -1,0 +1,16 @@
+-- Focus on monetary tightening period (post-2022)
+SELECT *
+FROM `solar-nimbus-461910-v1.fred_m2.liquidity_overview`
+WHERE date >= '2022-01-01'
+ORDER BY date;
+//
+-- Stress period example (rapid rate hikes)
+SELECT
+  date,
+  fedfunds_rate,
+  rate_change,
+  m2_monthly_growth_pct,
+  loans_growth_pct
+FROM `solar-nimbus-461910-v1.fred_m2.liquidity_overview`
+WHERE rate_change > 0.5
+ORDER BY date;

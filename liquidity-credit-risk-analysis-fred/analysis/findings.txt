@@ -1,0 +1,13 @@
+## Key Findings
+
+- During the 2022–2023 monetary tightening cycle, policy rates increased rapidly while liquidity growth slowed but remained positive.
+- Commercial bank lending reacted with a noticeable delay to interest rate increases.
+- Periods of aggressive rate hikes coincided with temporary stagnation in credit growth.
+
+## Risk Interpretation
+
+The lagged response of commercial bank lending suggests delayed transmission of monetary policy to credit markets. This delay may increase short-term liquidity and credit risk during tightening cycles.
+
+## Stress Scenarios
+
+A scenario combining rapid interest rate hikes with slowing money supply growth may pressure bank lending capacity and increase systemic liquidity stress.
